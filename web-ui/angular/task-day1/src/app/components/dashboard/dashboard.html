@@ -1,0 +1,29 @@
+<h2>Student Attendance Dashboard</h2>
+
+<button (click)="toggleAttendance()">{{showAttendance ? 'Show' : 'Hide'}} Attendance</button>
+<button (click)="loadPassedStudents()">Show Passed Students</button>
+<button (click)="loadFailedStudents()">Show Failed Students</button>
+<button (click)="loadAll()">Show All Students</button>
+<table [cellPadding]="10">
+    <thead>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Marks</th>
+        <th>Result</th>
+        <th [hidden]="showAttendance">Attendance</th>
+        <th>Status</th>
+    </thead>
+    @for (s of students; track s.id) {
+    <tr>
+        <td>{{s.id}}</td>
+        <td>{{s.name}}</td>
+        <td>{{s.marks}}</td>
+        <td [style.background-color]="isPass(s.marks) ? 'green' : 'red'">
+            {{isPass(s.marks) ? 'PASS' : 'FAIL'}}
+        </td>
+        <td [hidden]="showAttendance" [style.background-color]="getAttendanceColor(s.marks)">{{s.attendance}} % </td>
+        <td>{{s.active ? 'Active' : 'Inactive'}}</td>
+    </tr>
+    }
+    <h4>Student Count : {{loadStudentCount()}}</h4>
+</table>
