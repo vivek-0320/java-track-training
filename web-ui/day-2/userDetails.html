@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Details</title>
+    <link rel="stylesheet" href="common.css">
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+<body class="dashboard-page">
+    <div class="dashboard">
+<header class="dashboard-header">
+    <div>
+        <h2>User Management</h2>
+        <p id="welcome">Welcome</p>
+        <p id="currentUserEmail"></p>
+    </div>
+    <button class="btn logout-btn" onclick="logout()">Logout</button>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<p>Demo only: browser storage is not secure authentication.</p>
+
+<section class="summary">
+    <div class="summary-card">
+        <h3 id="totalUsers">0</h3>
+        <p>Total Users</p>
+    </div>
+</section>
+
+<section class="user-section">
+    <h3>Registered Users</h3>
+    <label for="searchInput">Search users</label>
+    <input type="search" class="form-input" id="searchInput" placeholder="Search by name, email or city" oninput="searchUsers()">
+    <div class="table-container">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>City</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="userTable"></tbody>
+
+        </table>
+    </div>
+    <p id="emptyMessage"></p>
+</section>
+</div>
+<script src="userDetails.js"></script>
+</body>
+</html>

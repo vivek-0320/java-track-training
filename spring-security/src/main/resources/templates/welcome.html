@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/extras/spring-security" >
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome</title>
+</head>
+<body>
+    <h1>Welcome to CHUBB Landing Page</h1>
+    <h3>Hell , <span sec:authentication="name"></span></h3>
+    <h3>Your Available Dashboard :</h3>
+    <div sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin}" >Admin Dashboard</a>
+    </div>
+    <br>
+    <div sec:authorize="hasRole('STUDENT')">
+        <a th:href="@{/student}" >Student Dashboard</a>
+    </div>
+
+    <div>
+        <form method="post" th:action="@{/logout}" >
+            <button type="submit" >Logout</button>
+        </form>
+    </div>
+</body>
+</html>

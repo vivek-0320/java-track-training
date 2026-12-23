@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="card login-card">
+            <h2>Login</h2>
+            <p>Login to your account</p>
+            <form id="loginForm" method="post">
+                <input type="email" class="form-input" name="email" id="email" placeholder="abc@mail.com" aria-label="Email" autocomplete="email" required>
+                <input type="password" class="form-input" name="password" id="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required>
+                <button class="btn" type="submit">Login</button>
+            </form>
+            <p id="message" role="status" aria-live="polite"></p>
+            <p>Demo only: browser storage is not secure authentication.</p>
+            <div class="login-footer">
+                <p>
+                    Don't have an account?
+                    <a href="register.html">Register Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="login.js"></script>
+</body>
+
+</html>

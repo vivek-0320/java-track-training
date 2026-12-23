@@ -1,0 +1,32 @@
+.register-page,
+.login-page{
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.register-card,
+.login-card{
+    max-width: 430px;
+
+}
+.register-card p,
+.login-card p{
+    color: brown;
+    margin-bottom: 15px;
+}
+.register-card .btn,
+.login-card .btn{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+
+}
+@media (max-width: 480px){
+ .register-page,
+ .login-page {
+    align-items: flex-start;
+    padding: 20px 15px;
+ }
+}

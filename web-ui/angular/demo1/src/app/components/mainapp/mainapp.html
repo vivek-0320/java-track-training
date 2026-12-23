@@ -1,0 +1,155 @@
+<app-header></app-header>
+<main>
+  <section>
+    <h3>Exercise 1</h3>
+    <ul>
+      @for (student of students; track student) {
+        <li>{{ student }}</li>
+      } @empty {
+        <li>No students found!</li>
+      }
+    </ul>
+    <p>Total students: {{ students.length }}</p>
+  </section>
+
+  <section>
+    <h3>Exercise 2</h3>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr [class.highlighted]="product.price > 20000">
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>₹{{ product.price }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Exercise 3</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Department</th>
+          <th scope="col">Salary</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (employee of employees; track employee.id) {
+          <tr [class.inactive]="!employee.active">
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.department }}</td>
+            <td>₹{{ employee.salary }}</td>
+            <td>{{ employee.active ? 'Active' : 'Inactive' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p>Total employees: {{ employees.length }}</p>
+
+    <h3>IT department employees</h3>
+    <ul>
+      @for (employee of employees; track employee.id) {
+        @if (employee.department === 'IT') {
+          <li>{{ employee.name }} , Salary :  ₹{{ employee.salary }}</li>
+        }
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Exercise 4</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">Price</th>
+          <th scope="col">Quantity</th>
+          <th scope="col">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of cartItems; track item.id) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>₹{{ item.price }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price * item.quantity }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">Your shopping cart is empty.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (cartItems.length > 0) {
+      <p>Grand total: ₹{{ grandTotal }}</p>
+    }
+    @if (grandTotal > 10000) {
+      <p class="discount-message">Your order qualifies for a discount!</p>
+    }
+  </section>
+
+  <section>
+    <h2>Exercise 5</h2>
+    @for (course of courses; track course.name) {
+      <article>
+        <h3>{{ course.name }}</h3>
+        <p>Duration: {{ course.duration }}</p>
+        <p>Topics ({{ course.topics.length }}):</p>
+        <ul>
+          @for (topic of course.topics; track topic) {
+            <li>{{ topic }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </section>
+
+  <section>
+    <h2>Exercise 6</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">S.No.</th>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Marks</th>
+          <th scope="col">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of studentsMarks; track student.id; let i = $index, first = $first, last = $last) {
+          <tr [class.first-student]="first" [class.last-student]="last">
+            <td>{{ i + 1 }}</td>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.marks }}</td>
+            <td>{{ student.marks >= 40 ? 'PASS' : 'FAIL' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <p>Class average: {{ classAverage }}</p>
+    @if (highestScorer; as highest) {
+      <p>Highest scorer: {{ highest.name }} ({{ highest.marks }} marks)</p>
+    } @else {
+      <p>No student results available.</p>
+    }
+  </section>
+</main>
+<app-footer></app-footer>

@@ -1,0 +1,42 @@
+package interfacedemo;
+
+public class HealthInsurance extends InsurancePolicy implements Payable, Renewable, Claimable {
+
+	public HealthInsurance(String policyNumber, double coverageAmount, String status, Customer customer) {
+		super(policyNumber, coverageAmount, status, customer);
+
+	}
+
+	@Override
+	public double calculatePremium() {
+		// TODO Auto-generated method stub
+		double premium = getCoverageAmount() * 0.035;
+		if (getCustomer().getAge() > 45) {
+			premium += premium * 0.20;
+		}
+		return premium;
+	}
+
+	@Override
+	public void processclaim(double claimAmount) {
+		if (claimAmount <= getCoverageAmount()) {
+			System.out.println("Health claim Approved...! ₹ " + claimAmount);
+		} else {
+			System.out.println("Claim exceed coverage amount...!");
+		}
+
+	}
+
+	@Override
+	public double calculateRenewPremium() {
+
+		return calculatePremium() * 0.95;
+	}
+
+	@Override
+	public void makePayment(double amount) {
+		System.out.println("Health premium payment recieved ₹ " + amount);
+
+	}
+
+}

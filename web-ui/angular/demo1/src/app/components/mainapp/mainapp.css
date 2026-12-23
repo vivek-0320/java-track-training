@@ -1,0 +1,58 @@
+main {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.5rem auto;
+  max-width: 960px;
+  padding: 0 1rem;
+}
+
+section,
+article {
+  border: 1px solid #d6dce5;
+  border-radius: 0.5rem;
+  padding: 1rem;
+}
+
+h2,
+h3 {
+  margin-top: 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #d6dce5;
+  padding: 0.6rem;
+  text-align: left;
+}
+
+th {
+  background: #f1f4f8;
+}
+
+.highlighted {
+  background: #fff1c2;
+}
+
+.inactive {
+  background: #ffe1e1;
+}
+
+.first-student {
+  background: #e9f8ee;
+  border-top: 3px solid #27864b;
+}
+
+.last-student {
+  background: #edf1ff;
+  border-bottom: 3px solid #3459a8;
+}
+
+.discount-message {
+  color: #27864b;
+  font-weight: 700;
+}

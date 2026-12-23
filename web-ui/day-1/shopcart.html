@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping Store</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/cards.css">
+    <link rel="stylesheet" href="css/controls-and-tables.css">
+    <link rel="stylesheet" href="css/forms.css">
+    <link rel="stylesheet" href="css/footer.css">
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>FREE SHIPPING on orders above ₹999!</p>
+    </div>
+
+    <!-- Header -->
+    <header id="main-header">
+
+        <div class="logo">
+            <h1>ShopEase</h1>
+            <span>Your Everyday Shopping Partner</span>
+        </div>
+
+        <nav class="main-navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <a href="#account" class="header-link">My Account</a>
+            <a href="#cart" class="header-link">Cart (3)</a>
+        </div>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <main id="home">
+
+        <section class="hero-section">
+
+            <div class="hero-content">
+                <p class="subtitle">MEGA WINTER SALE</p>
+
+                <h2>Upgrade Your Lifestyle</h2>
+
+                <p>
+                    Discover amazing products at unbeatable prices.
+                    Shop your favourite brands today.
+                </p>
+
+                <a href="#products" class="btn btn-primary">
+                    Shop Now
+                </a>
+            </div>
+
+            <div class="hero-image">
+                <img src="assets/hero.jpg"
+                     alt="Shopping bags and sale products"
+                     width="600"
+                     height="350">
+            </div>
+
+        </section>
+
+
+        <!-- Categories -->
+        <section id="categories" class="category-section">
+
+            <h2>Shop By Category</h2>
+
+            <div class="category-container">
+
+                <div class="category-card">
+                    <img src="assets/electronics.jpg"
+                         alt="Electronics"
+                         width="200"
+                         height="150">
+                    <h3>Electronics</h3>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="assets/fashion.jpg"
+                         alt="Fashion"
+                         width="200"
+                         height="150">
+                    <h3>Fashion</h3>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="assets/home.jpg"
+                         alt="Home"
+                         width="200"
+                         height="150">
+                    <h3>Home & Kitchen</h3>
+                    <a href="#products">Explore</a>
+                </div>
+
+                <div class="category-card">
+                    <img src="assets/books.jpg"
+                         alt="Books"
+                         width="200"
+                         height="150">
+                    <h3>Books</h3>
+                    <a href="#products">Explore</a>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Featured Products -->
+        <section id="products" class="product-section">
+
+            <div class="section-heading">
+                <h2>Featured Products</h2>
+                <p>Handpicked products just for you.</p>
+            </div>
+
+            <div class="product-container">
+
+                <!-- Product 1 -->
+                <article class="product-card featured">
+
+                    <span class="badge bestseller">Bestseller</span>
+
+                    <img src="assets/smartphone.jpg"
+                         alt="Smartphone"
+                         width="300"
+                         height="250">
+
+                    <div class="product-info">
+
+                        <p class="product-category">Electronics</p>
+
+                        <h3 class="product-name">Samsung Galaxy Smartphone</h3>
+
+                        <p class="product-description">
+                            128GB Storage, AMOLED Display, 5G Connectivity.
+                        </p>
+
+                        <div class="rating">★★★★★ (125 Reviews)</div>
+
+                        <p class="price">
+                            <del>₹29,999</del>
+                            <strong>₹24,999</strong>
+                        </p>
+
+                        <button class="btn add-to-cart">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Product 2 -->
+                <article class="product-card">
+
+                    <span class="badge new-arrival">New Arrival</span>
+
+                    <img src="assets/headphones.jpg"
+                         alt="Wireless Headphones"
+                         width="300"
+                         height="250">
+
+                    <div class="product-info">
+
+                        <p class="product-category">Electronics</p>
+
+                        <h3 class="product-name">Wireless Headphones</h3>
+
+                        <p class="product-description">
+                            Noise cancellation with premium sound quality.
+                        </p>
+
+                        <div class="rating">★★★★☆ (80 Reviews)</div>
+
+                        <p class="price">
+                            <del>₹4,999</del>
+                            <strong>₹3,499</strong>
+                        </p>
+
+                        <button class="btn add-to-cart">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Product 3 -->
+                <article class="product-card">
+
+                    <span class="badge discount">40% OFF</span>
+
+                    <img src="assets/shoes.jpg"
+                         alt="Running Shoes"
+                         width="300"
+                         height="250">
+
+                    <div class="product-info">
+
+                        <p class="product-category">Fashion</p>
+
+                        <h3 class="product-name">Premium Running Shoes</h3>
+
+                        <p class="product-description">
+                            Lightweight and comfortable running shoes.
+                        </p>
+
+                        <div class="rating">★★★★★ (210 Reviews)</div>
+
+                        <p class="price">
+                            <del>₹3,999</del>
+                            <strong>₹2,399</strong>
+                        </p>
+
+                        <button class="btn add-to-cart">
+                            Add to Cart
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Product 4 -->
+                <article class="product-card out-of-stock">
+
+                    <span class="badge unavailable">Out of Stock</span>
+
+                    <img src="assets/watch.jpg"
+                         alt="Smart Watch"
+                         width="300"
+                         height="250">
+
+                    <div class="product-info">
+
+                        <p class="product-category">Electronics</p>
+
+                        <h3 class="product-name">Smart Fitness Watch</h3>
+
+                        <p class="product-description">
+                            Track your fitness, heart rate and daily activities.
+                        </p>
+
+                        <div class="rating">★★★★☆ (95 Reviews)</div>
+
+                        <p class="price">
+                            <strong>₹5,999</strong>
+                        </p>
+
+                        <button class="btn" disabled>
+                            Currently Unavailable
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Product Specifications -->
+        <section class="specification-section">
+
+            <h2>Product Specifications</h2>
+
+            <div class="table-container">
+                <table id="product-specifications">
+
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Brand</th>
+                            <th>Price</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Smartphone</td>
+                            <td>Samsung</td>
+                            <td>₹24,999</td>
+                            <td>In Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Headphones</td>
+                            <td>Sony</td>
+                            <td>₹3,499</td>
+                            <td>In Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Running Shoes</td>
+                            <td>Nike</td>
+                            <td>₹2,399</td>
+                            <td>Limited Stock</td>
+                        </tr>
+
+                        <tr>
+                            <td>Smart Watch</td>
+                            <td>Apple</td>
+                            <td>₹5,999</td>
+                            <td>Out of Stock</td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- Customer Reviews -->
+        <section id="reviews" class="review-section">
+
+            <h2>What Our Customers Say</h2>
+
+            <div class="review-container">
+
+                <article class="review-card">
+                    <h3>Rahul Sharma</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>Excellent product quality and fast delivery.</p>
+                </article>
+
+                <article class="review-card">
+                    <h3>Priya Mehta</h3>
+                    <p class="rating">★★★★☆</p>
+                    <p>Good shopping experience and reasonable prices.</p>
+                </article>
+
+                <article class="review-card">
+                    <h3>Amit Verma</h3>
+                    <p class="rating">★★★★★</p>
+                    <p>Great collection. Will definitely shop again!</p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Newsletter -->
+        <section class="newsletter-section">
+
+            <h2>Subscribe to Our Newsletter</h2>
+
+            <p>Get exclusive offers and latest product updates.</p>
+
+            <form id="newsletter-form">
+
+                <input type="email"
+                       name="email"
+                       aria-label="Email address for newsletter"
+                       placeholder="Enter your email"
+                       required>
+
+                <button type="submit">Subscribe</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Contact Form -->
+        <section id="contact" class="contact-section">
+
+            <h2>Contact Us</h2>
+
+            <form id="contact-form">
+
+                <div class="form-group">
+                    <label for="customer-name">Full Name</label>
+                    <input type="text"
+                           id="customer-name"
+                           name="customerName"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-email">Email</label>
+                    <input type="email"
+                           id="customer-email"
+                           name="customerEmail"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-phone">Phone Number</label>
+                    <input type="tel"
+                           id="customer-phone"
+                           name="phone"
+                           placeholder="Enter phone number">
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-subject">Subject</label>
+
+                    <select id="customer-subject" name="subject">
+                        <option value="">Select Subject</option>
+                        <option value="order">Order Related</option>
+                        <option value="product">Product Enquiry</option>
+                        <option value="refund">Refund</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-message">Message</label>
+
+                    <textarea id="customer-message"
+                              name="message"
+                              rows="5"
+                              placeholder="Write your message"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="terms" required>
+                        I agree to the terms and conditions.
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Enquiry
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="main-footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>ShopEase</h2>
+                <p>Your trusted online shopping destination.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#reviews">Customer Reviews</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Information</h3>
+                <p>Email: support@shopease.com</p>
+                <p>Phone: +91 9876543210</p>
+                <p>Location: Pune, India</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>

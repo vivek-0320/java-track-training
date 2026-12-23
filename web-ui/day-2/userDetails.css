@@ -1,0 +1,53 @@
+.details-page {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.details-card {
+    max-width: 800px;
+}
+
+.details-card > p,
+#editForm {
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--background);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.actions .btn {
+    width: auto;
+}
+
+.secondary-btn {
+    background: #64748b;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}

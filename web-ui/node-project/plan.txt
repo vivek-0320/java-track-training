@@ -1,0 +1,113 @@
+Smart Location Finder – Node.js
+
+1. Problem Statement
+Develop a Smart Location Finder CLI Application using Node.js that allows users to search, detect and manage geographical location information.
+The application should support both automatic IP-based location detection and manual location input.
+2. Functional Requirements
+Students must implement the following features:
+No.
+Feature
+Description
+1
+Auto Detection
+Detect user location using IPinfo API.
+2
+Manual Input
+Accept city name from command prompt.
+3
+Location Details
+Display city, region, country, postal code, coordinates and timezone.
+4
+Search History
+Maintain a history of searched cities during application execution.
+5
+Multiple Searches
+Allow users to search again without restarting the application.
+6
+Input Validation
+Do not accept empty city names.
+7
+Error Handling
+Handle invalid API responses and network failures.
+8
+Exit
+Allow users to exit gracefully.
+
+3. Application Menu
+Students should create an interactive command-line menu.
+==================================
+       SMART LOCATION FINDER
+==================================
+
+1. Detect My Current Location
+2. Enter City Manually
+3. View Search History
+4. Exit
+
+Enter your choice:
+Expected behaviour
+Option 1: Automatic detection
+Detecting your location...
+
+Location Details
+-------------------------
+City       : Pune
+Region     : Maharashtra
+Country    : India
+Postal     : 411001
+Timezone   : Asia/Kolkata
+Coordinates: 18.5204,73.8567
+Option 2: Manual input
+Enter city name: Mumbai
+
+Searching location...
+
+City: Mumbai
+For this option, students should display the entered city and can extend the functionality by integrating a geocoding API to retrieve actual geographical details.
+Option 3: Search history
+========= SEARCH HISTORY =========
+
+1. Pune
+2. Mumbai
+3. Bangalore
+
+Total Searches: 3
+4. Technical Requirements
+Students must follow this project structure:
+smart-location-finder/
+│
+├── app.js
+├── locationService.js
+├── menu.js
+├── history.js
+├── .env
+├── .gitignore
+└── package.json
+
+
+
+File
+Responsibility
+app.js
+Application entry point
+locationService.js
+API integration and location detection
+menu.js
+Command-line menu and user interaction
+history.js
+Search history management
+.env
+API token configuration
+
+5. Concepts students must use
+ES6 Modules: import and export
+Node.js readline module
+async and await
+Promises and fetch()
+REST API integration
+JSON parsing
+try, catch and finally
+Environment variables using dotenv
+Arrays and array methods
+Functions and modular programming
+

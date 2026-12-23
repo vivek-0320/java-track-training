@@ -1,0 +1,10 @@
+tasks
+
+1. Create InvalidCustomerAgeException. Throw it when a customer is below 18 years of age.
+2. Create InsufficientCoverageException. Throw it when a claim exceeds the available coverage.
+3. Modify the payment method to reject payments greater than the premium by more than 10%.
+4. Handle invalid numeric input from Scanner using InputMismatchException.
+5. Write a method that accepts a policy number and throws InvalidPolicyException if its format is incorrect.
+6. Create a checked exception named PolicyDocumentException and use it when a document cannot be generated.
+7. Demonstrate exception propagation across three method calls.
+8. Use finally to display an audit message after a payment attempt.

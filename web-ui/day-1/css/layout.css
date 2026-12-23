@@ -1,0 +1,22 @@
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: white;
+}
+
+.hero-section {
+    background-color: #e8f2ed;
+}
+
+.hero-image img {
+    width: 600px;
+    max-width: 100%;
+    height: auto;
+    margin-top: 20px;
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="common.css">
+</head>
+
+<body>
+    <div class="register-page">
+        <div class="card register-card">
+            <h2>Create Account</h2>
+            <p>Register to get started</p>
+            <form id="registerForm">
+                <input type="text" class="form-input" name="name" id="name" placeholder="Full Name" required>
+                <input type="email" class="form-input" name="email" id="email" placeholder="abc@mail.com" required>
+                <input type="password" class="form-input" name="password" id="password" placeholder="Password" required>
+                <input type="password" class="form-input" name="confirmPassword" id="confirmPassword" placeholder="Confirm Password" required>
+                <button class="btn">Register</button>
+            </form>
+            <p id="message" role="status" aria-live="polite"></p>
+            <p>Demo only: passwords are stored in this browser without encryption.</p>
+            <div class="register-footer">
+                <p>
+                    Already Registered ?
+                    <a href="login.html">Login Here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <script src="register.js"></script>
+</body>
+
+</html>

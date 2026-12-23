@@ -1,0 +1,35 @@
+.announcement-bar {
+    padding: 5px;
+    background-color: #245c4a;
+    color: white;
+    text-align: center;
+}
+
+#main-header {
+    padding: 20px;
+    background-color: white;
+    text-align: center;
+}
+
+.logo h1 {
+    margin: 0;
+    color: #245c4a;
+}
+
+.main-navigation ul {
+    padding: 0;
+    list-style: none;
+}
+
+.main-navigation li {
+    display: inline-block;
+    margin: 5px 10px;
+}
+
+a {
+    color: #245c4a;
+}
+
+.header-actions a {
+    margin: 5px;
+}

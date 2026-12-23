@@ -1,0 +1,17 @@
+{
+  "name": "smart-location-finder",
+  "version": "1.0.0",
+  "description": "Functional command-line location finder using IPinfo and Open-Meteo",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "check": "node --check app.js && node --check menu.js && node --check cityInfo.js && node --check history.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

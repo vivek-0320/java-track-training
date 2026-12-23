@@ -1,0 +1,46 @@
+<!-- <h2>Students Records</h2>
+<button (click)="getAllStudents()" >Show All Students</button>
+<button (click)="getAngularStudents()" >Show Angular Students</button>
+<table border="l" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Marks</th>
+    </tr>
+    @for (student of students; track student.id) {
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.marks }}</td>
+    </tr>
+    }
+</table> -->
+
+<h2>Students Records</h2>
+<label>Select Course</label>
+<select [(ngModel)]="selectedCourse" (change)="filterStudentsByCourse()">
+    <option value="All">All Courses</option>
+    @for(course of courses; track course) {
+        <option [value]="course">{{course}}</option>
+    }
+</select>
+<table border="l" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Course</th>
+        <th>Marks</th>
+    </tr>
+    @for (student of students; track student.id) {
+    <tr>
+        <td>{{ student.id }}</td>
+        <td>{{ student.name }}</td>
+        <td>{{ student.course }}</td>
+        <td>{{ student.marks }}</td>
+    </tr>
+    }
+</table>
+
+

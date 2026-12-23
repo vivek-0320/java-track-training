@@ -1,0 +1,26 @@
+<h2>Products</h2>
+<label for="product-filter">Select Category</label>
+<br>
+<select name="product-filter" id="product-filter" [(ngModel)]="selectedCategory" (change)="filterProduct()">
+    <option value="All">All Products</option>
+    @for(c of category; track c) {
+    <option [value]="c">{{c}}</option>
+    }
+</select>
+<table border="5" cellpadding="10">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+    </tr>
+    @for (p of products; track p.id) {
+    <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.category }}</td>
+        <td>{{ p.price }}</td>
+    </tr>
+    }
+</table>
+<h4>Total Products : {{getCountOfProducts()}}</h4>

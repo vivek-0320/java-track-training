@@ -1,0 +1,131 @@
+# ==========================================
+# 1. Java & Maven (Spring Boot / Core Java)
+# ==========================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Compiled Java & JVM artifacts
+*.class
+*.log
+*.ctxt
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Keep Maven wrapper jar if your Spring projects use ./mvnw
+!.mvn/wrapper/maven-wrapper.jar
+
+# ==========================================
+# 2. Eclipse & IntelliJ IDEA / VS Code
+# ==========================================
+# Eclipse
+bin/
+.classpath
+.project
+.settings/
+.metadata/
+.recommenders/
+.apt_generated
+.factorypath
+.springBeans
+.sts4-cache
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# ==========================================
+# 3. Node.js, TypeScript & Angular
+# ==========================================
+node_modules/
+dist/
+build/
+out-tsc/
+.angular/
+.angular/cache/
+.sass-cache/
+.cache/
+*.tsbuildinfo
+
+# Logs & package manager caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.npm
+.eslintcache
+.stylelintcache
+
+# Testing & coverage
+coverage/
+.nyc_output/
+e2e/*.js
+e2e/*.map
+
+# ==========================================
+# 4. Secrets, Local Configs & Databases
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Database credentials found in jdbcdemo & StudentCourseSystem
+**/db.properties
+
+# Optional: uncomment if you use local Spring profiles with real passwords
+# **/application-local.properties
+# **/application-local.yml
+
+# ==========================================
+# 5. OS & Archive Junk (macOS / Windows / Linux)
+# ==========================================
+__MACOSX/
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+*~
+
+# ==========================================
+# 6. Training Handbooks & Large Binaries
+# ==========================================
+# Remove or comment out the line below ONLY if your repo is Private
+# and you intentionally want to back up the PDFs/DOCX files.
+Docs/

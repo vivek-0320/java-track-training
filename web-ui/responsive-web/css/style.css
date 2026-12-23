@@ -1,0 +1,39 @@
+body {
+    min-height: 100vh;
+}
+
+.product-card {
+    height: 100%;
+    transition: transform 0.2s ease,box-shadow 0.2s ease;
+}
+
+
+.product-card:hover {
+   transform: translateY(-4px);
+   box-shadow: 0 0.75rem 1.5rem black;
+}
+
+.product-image {
+    height: 190px;
+    width: 100%;
+    object-fit: contain;
+    padding: 1rem;
+    background: seashell;
+}
+
+.product-title {
+    min-height: 3rem;
+}
+
+.card-thumb {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    background: seashell;
+    border: 1px solid rosybrown;
+    padding: 0.25rem;
+}
+
+.quanityt-input {
+    width: 68px;
+}

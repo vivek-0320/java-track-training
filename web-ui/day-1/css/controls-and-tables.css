@@ -1,0 +1,31 @@
+.btn,
+button {
+    display: inline-block;
+    padding: 10px 15px;
+    border: none;
+    background-color: #245c4a;
+    color: white;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #777;
+    cursor: not-allowed;
+}
+
+table {
+    width: 100%;
+}
+
+th,
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #e8f2ed;
+}

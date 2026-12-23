@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1 class="app-title">Weather Application</h1>
+
+        <form class="search" id="search-form">
+            <label class="sr-only" for="city-input">Enter city</label>
+            <input
+                id="city-input"
+                type="search"
+                placeholder="Enter city"
+                autocomplete="off"
+            >
+            <button type="submit">Search</button>
+            <button class="location-button" id="location-button" type="button" title="Use current location">
+                <span aria-hidden="true">&#128205;</span>
+                <span class="sr-only">Use current location</span>
+            </button>
+        </form>
+
+        <p class="notification" id="notification" role="status" aria-live="polite"></p>
+
+        <section class="weather-container" id="weather-container" hidden>
+            <h2 class="location" id="location"></h2>
+            <div class="temperature-value"><span id="temperature">--</span>&deg;C</div>
+            <p class="temperature-description" id="description"></p>
+            <dl class="weather-metrics">
+                <div>
+                    <dt>Humidity</dt>
+                    <dd id="humidity">--</dd>
+                </div>
+                <div>
+                    <dt>Wind speed</dt>
+                    <dd id="wind-speed">--</dd>
+                </div>
+            </dl>
+        </section>
+    </main>
+
+    <script src="./scripts/weather.js"></script>
+</body>
+</html>

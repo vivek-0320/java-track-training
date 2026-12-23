@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopSmart - Customer Registration</title>
+</head>
+
+<body>
+
+    <header>
+        <h1>ShopSmart</h1>
+        <p>Customer Registration Form</p>
+    </header>
+
+    <hr>
+
+    <main>
+
+        <form action="#" method="post">
+
+            <table>
+
+                <caption>
+                    <h2>Create Your Account</h2>
+                </caption>
+
+                <!-- PERSONAL INFORMATION -->
+                <tr>
+                    <th colspan="2">
+                        Personal Information
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="fullname">
+                            Full Name:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="text" id="fullname" name="fullname" placeholder="Enter full name" minlength="3"
+                            maxlength="50" autocomplete="name" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="email">
+                            Email Address:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="email" id="email" name="email" placeholder="example@gmail.com" autocomplete="email"
+                            required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="mobile">
+                            Mobile Number:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="tel" id="mobile" name="mobile" placeholder="10 digit mobile number"
+                            pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="dob">
+                            Date of Birth:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="date" id="dob" name="dob">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Gender:</td>
+
+                    <td>
+
+                        <input type="radio" id="male" name="gender" value="Male">
+
+                        <label for="male">Male</label>
+
+                        <input type="radio" id="female" name="gender" value="Female">
+
+                        <label for="female">Female</label>
+
+                        <input type="radio" id="other" name="gender" value="Other">
+
+                        <label for="other">Other</label>
+
+                    </td>
+                </tr>
+
+
+                <!-- ACCOUNT INFORMATION -->
+                <tr>
+                    <th colspan="2">
+                        Account Information
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="username">
+                            Username:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="text" id="username" name="username" minlength="4" maxlength="20"
+                            placeholder="Choose username" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="password">
+                            Password:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="password" id="password" name="password" minlength="8"
+                            placeholder="Minimum 8 characters" autocomplete="new-password" required>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="confirmPassword">
+                            Confirm Password:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </td>
+                </tr>
+
+
+                <!-- ADDRESS INFORMATION -->
+                <tr>
+                    <th colspan="2">
+                        Address Information
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="address">
+                            Full Address:
+                        </label>
+                    </td>
+
+                    <td>
+                        <textarea id="address" name="address" rows="4" cols="30" placeholder="Enter your full address"
+                            required></textarea>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="city">
+                            City:
+                        </label>
+                    </td>
+
+                    <td>
+
+                        <input type="text" id="city" name="city" list="cities" placeholder="Select or enter city">
+
+                        <datalist id="cities">
+                            <option value="Pune">
+                            <option value="Mumbai">
+                            <option value="Delhi">
+                            <option value="Bangalore">
+                            <option value="Hyderabad">
+                        </datalist>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="state">
+                            State:
+                        </label>
+                    </td>
+
+                    <td>
+                        <select id="state" name="state" required>
+
+                            <option value="">
+                                Select State
+                            </option>
+
+                            <optgroup label="Western India">
+                                <option value="Maharashtra">
+                                    Maharashtra
+                                </option>
+
+                                <option value="Gujarat">
+                                    Gujarat
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Northern India">
+                                <option value="Punjab">
+                                    Punjab
+                                </option>
+
+                                <option value="Delhi">
+                                    Delhi
+                                </option>
+                            </optgroup>
+
+                            <optgroup label="Southern India">
+                                <option value="Karnataka">
+                                    Karnataka
+                                </option>
+
+                                <option value="Tamil Nadu">
+                                    Tamil Nadu
+                                </option>
+                            </optgroup>
+
+                        </select>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="pincode">
+                            PIN Code:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" maxlength="6"
+                            placeholder="6 digit PIN code" required>
+                    </td>
+                </tr>
+
+
+                <!-- SHOPPING PREFERENCES -->
+                <tr>
+                    <th colspan="2">
+                        Shopping Preferences
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>Preferred Categories:</td>
+
+                    <td>
+
+                        <input type="checkbox" id="electronics" name="categories" value="Electronics">
+
+                        <label for="electronics">
+                            Electronics
+                        </label>
+
+                        <br>
+
+                        <input type="checkbox" id="fashion" name="categories" value="Fashion">
+
+                        <label for="fashion">
+                            Fashion
+                        </label>
+
+                        <br>
+
+                        <input type="checkbox" id="home" name="categories" value="Home Appliances">
+
+                        <label for="home">
+                            Home Appliances
+                        </label>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="budget">
+                            Shopping Budget:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="number" id="budget" name="budget" min="1000" max="1000000" step="500"
+                            placeholder="Enter budget">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="delivery">
+                            Preferred Delivery Date:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="date" id="delivery" name="delivery">
+                    </td>
+                </tr>
+
+
+                <!-- ADDITIONAL INFORMATION -->
+                <tr>
+                    <th colspan="2">
+                        Additional Information
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="profile">
+                            Upload Profile Photo:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="file" id="profile" name="profile" accept="image/*">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="website">
+                            Personal Website:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="url" id="website" name="website" placeholder="https://example.com">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="rating">
+                            Shopping Experience:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="range" id="rating" name="rating" min="1" max="10" value="5">
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="comments">
+                            Additional Comments:
+                        </label>
+                    </td>
+
+                    <td>
+                        <textarea id="comments" name="comments" rows="3" cols="30"
+                            placeholder="Share your feedback"></textarea>
+                    </td>
+                </tr>
+
+
+                <!-- ACCOUNT SETTINGS -->
+                <tr>
+                    <th colspan="2">
+                        Account Settings
+                    </th>
+                </tr>
+
+                <tr>
+                    <td>
+                        Account Status:
+                    </td>
+
+                    <td>
+                        <input type="text" value="New Account" readonly>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        Referral Code:
+                    </td>
+
+                    <td>
+                        <input type="text" value="SHOP2026" disabled>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="newsletter">
+                            Subscribe to Newsletter:
+                        </label>
+                    </td>
+
+                    <td>
+                        <input type="checkbox" id="newsletter" name="newsletter" value="Yes" checked>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <label for="languages">
+                            Preferred Languages:
+                        </label>
+                    </td>
+
+                    <td>
+                        <select id="languages" name="languages" multiple size="3">
+
+                            <option value="English">
+                                English
+                            </option>
+
+                            <option value="Hindi">
+                                Hindi
+                            </option>
+
+                            <option value="Marathi">
+                                Marathi
+                            </option>
+
+                        </select>
+                    </td>
+                </tr>
+
+
+                <!-- TERMS AND CONDITIONS -->
+                <tr>
+                    <td colspan="2">
+
+                        <fieldset>
+
+                            <legend>
+                                Terms and Conditions
+                            </legend>
+
+                            <input type="checkbox" id="terms" name="terms" value="accepted" required>
+
+                            <label for="terms">
+                                I agree to the terms and conditions.
+                            </label>
+
+                        </fieldset>
+
+                    </td>
+                </tr>
+
+
+                <!-- FORM ACTIONS -->
+                <tr>
+                    <td colspan="2">
+
+                        <button type="submit">
+                            Register
+                        </button>
+
+                        <button type="reset">
+                            Reset Form
+                        </button>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </form>
+
+    </main>
+
+    <hr>
+
+    <footer>
+
+        <p>
+            &copy; 2026 ShopSmart.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+
+</html>
