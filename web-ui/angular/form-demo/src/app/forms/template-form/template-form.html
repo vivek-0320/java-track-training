@@ -1,0 +1,106 @@
+<div class="container">
+    <mat-card class="registration-card">
+        <mat-card-header>
+            <mat-card-title>Student Registration</mat-card-title>
+            <mat-card-subtitle>Register for your Preferred Course</mat-card-subtitle>
+
+        </mat-card-header>
+        <mat-card-content>
+            <form #sf="ngForm" (ngSubmit)="saveStudents()">
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Name</mat-label>
+                    <input matInput type="text" name="name" [(ngModel)]="student.name" required #name="ngModel">
+                    @if (name.invalid && name.touched) {
+                    <mat-error>Name is Required</mat-error>
+                    }
+                </mat-form-field>
+
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Email</mat-label>
+                    <input matInput type="email" name="email" [(ngModel)]="student.email" required #email="ngModel">
+                    @if (email.invalid && email.touched) {
+                    <mat-error>Enter Valid Email</mat-error>
+                    }
+                </mat-form-field>
+
+
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" name="password" [(ngModel)]="student.password" required
+                        minlength="6" #password="ngModel">
+                    @if (password.invalid && password.touched) {
+                    <mat-error>Password must be 6 char long</mat-error>
+                    }
+                </mat-form-field>
+
+
+                <div>
+                    <label class="section-label">Gender</label>
+                    <mat-radio-group name="gender" [(ngModel)]="student.gender" required>
+
+                        <mat-radio-button value="Male">Male</mat-radio-button>
+                        <mat-radio-button value="Female">Female</mat-radio-button>
+                    </mat-radio-group>
+                </div>
+
+                <mat-form-field>
+                    <mat-label>Select Course</mat-label>
+                    <mat-select name="course" [(ngModel)]="student.course" required>
+                        @for (course of courses; track course) {
+                        <mat-option [value]="course">{{course}}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                <div class="form-section">
+                    <mat-checkbox name="agree" [(ngModel)]="student.agree" required>
+                        I accept the terms and conditions
+                    </mat-checkbox>
+                </div>
+                <button mat-raised-button color="primary" type="submit" class="submit-btn"
+                    [disabled]="sf.invalid">Register</button>
+            </form>
+        </mat-card-content>
+    </mat-card>
+
+    <mat-card class="list-card">
+        <mat-card-header>
+            <mat-card-title>Registered Students</mat-card-title>
+            <mat-card-subtitle>Students saved in this browser</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            @if (students.length > 0) {
+            <div class="table-container">
+                <table mat-table [dataSource]="students">
+                    <ng-container matColumnDef="name">
+                        <th mat-header-cell *matHeaderCellDef>Name</th>
+                        <td mat-cell *matCellDef="let student">{{ student.name }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="email">
+                        <th mat-header-cell *matHeaderCellDef>Email</th>
+                        <td mat-cell *matCellDef="let student">{{ student.email }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="gender">
+                        <th mat-header-cell *matHeaderCellDef>Gender</th>
+                        <td mat-cell *matCellDef="let student">{{ student.gender }}</td>
+                    </ng-container>
+
+                    <ng-container matColumnDef="course">
+                        <th mat-header-cell *matHeaderCellDef>Course</th>
+                        <td mat-cell *matCellDef="let student">{{ student.course }}</td>
+                    </ng-container>
+
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                </table>
+            </div>
+            } @else {
+            <p>No students have registered yet.</p>
+            }
+        </mat-card-content>
+    </mat-card>
+</div>
