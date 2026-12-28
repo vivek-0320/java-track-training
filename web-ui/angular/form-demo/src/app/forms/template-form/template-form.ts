@@ -7,8 +7,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 import { MatSelectModule } from '@angular/material/select';
-import { MatTableModule } from '@angular/material/table';
-import { Forms, Student } from '../../services/forms';
+import { Router } from '@angular/router';
+import { Forms } from '../../services/forms';
 
 @Component({
   selector: 'app-template-form',
@@ -21,7 +21,6 @@ import { Forms, Student } from '../../services/forms';
     MatCheckboxModule,
     MatRadioModule,
     MatSelectModule,
-    MatTableModule,
   ],
   templateUrl: './template-form.html',
   styleUrl: './template-form.css',
@@ -36,23 +35,35 @@ export class TemplateForm {
     agree: false,
   };
   courses = ['Java', 'Python', 'AI', 'React'];
-  students: Student[] = [];
-  displayedColumns = ['name', 'email', 'gender', 'course'];
-  constructor(private fs: Forms) {
-    this.loadStudents();
-  }
+  constructor(private fs: Forms, private router: Router) {}
+
   saveStudents() {
+    const email = this.student.email.trim();
+    if (!email) {
+      return;
+    }
+
     const stuData = {
-      name: this.student.name,
-      email: this.student.email,
+      name: this.student.name.trim(),
+      email,
+      password: this.student.password,
       gender: this.student.gender,
       course: this.student.course,
     };
-    this.fs.addStudent(stuData);
-    this.loadStudents();
-    alert('student registered');
-  }
-  loadStudents() {
-    this.students = this.fs.getStudents();
+
+    if (!this.fs.addStudent(stuData)) {
+      alert('A student is already registered with this email.');
+      return;
+    }
+
+    this.student = {
+      name: '',
+      email: '',
+      password: '',
+      gender: '',
+      course: '',
+      agree: false,
+    };
+    this.router.navigate(['/login']);
   }
 }

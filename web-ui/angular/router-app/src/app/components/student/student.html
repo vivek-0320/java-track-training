@@ -1,0 +1,37 @@
+<section class="page">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">PEOPLE</p>
+      <h1>Students</h1>
+      <p class="muted">Select a student to view their training record.</p>
+    </div>
+  </div>
+  <div class="panel student-table-panel">
+    <table class="student-table">
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Course</th>
+          <th scope="col">Record</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of students; track student.id) {
+          <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.name }}</td>
+            <td>{{ student.email }}</td>
+            <td>{{ student.course }}</td>
+            <td><a class="text-link" [routerLink]="['/student', student.id]">View details</a></td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5">No students found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

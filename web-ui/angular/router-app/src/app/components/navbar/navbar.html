@@ -1,0 +1,17 @@
+<header class="site-header">
+  <div class="brand-group">
+    <a class="site-brand" [routerLink]="isAuthenticated ? '/home' : '/login'">Student Portal</a>
+  </div>
+  <nav class="site-nav" aria-label="Main navigation">
+    @if (isAuthenticated) {
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/students" routerLinkActive="active">Students</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+      <a routerLink="/contact" routerLinkActive="active">Contact</a>
+      <button class="nav-action" type="button" (click)="signOut()">Log out</button>
+    } @else {
+      <a routerLink="/login" routerLinkActive="active">Sign in</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
+    }
+  </nav>
+</header>

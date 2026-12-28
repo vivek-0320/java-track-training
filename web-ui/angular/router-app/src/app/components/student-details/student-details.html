@@ -1,0 +1,20 @@
+<section class="page">
+  @if (student; as currentStudent) {
+    <p class="eyebrow">STUDENT RECORD · #{{ currentStudent.id }}</p>
+    <h1>{{ currentStudent.name }}</h1>
+    <p class="lead">{{ currentStudent.email }} · {{ currentStudent.course }}</p>
+    <div class="panel">
+      <h2>Latest result</h2>
+      @for (result of results; track result.course) {
+        <p>{{ result.course }} <strong class="result-score">{{ result.score }}%</strong></p>
+      } @empty {
+        <p class="muted">No results have been recorded yet.</p>
+      }
+    </div>
+    <p><a class="text-link" routerLink="/students">Back to students</a></p>
+  } @else {
+    <h1>Student not found</h1>
+    <p class="muted">That student record may have been removed or the link may be incorrect.</p>
+    <a class="text-link" routerLink="/students">Return to students</a>
+  }
+</section>

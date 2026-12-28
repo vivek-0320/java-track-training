@@ -1,0 +1,60 @@
+<section class="page">
+  <p class="eyebrow">GET STARTED</p>
+  <h1>Create an account</h1>
+  <p class="muted">Register to sign in and view student records.</p>
+  <div class="panel form-panel">
+    <form (ngSubmit)="register()">
+      <div class="form-field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" [(ngModel)]="name" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          name="username"
+          type="text"
+          [(ngModel)]="username"
+          autocomplete="username"
+          required
+        >
+        <small class="muted">Use 3-20 letters, numbers, dots, underscores, or hyphens.</small>
+      </div>
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" [(ngModel)]="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="password"
+          autocomplete="new-password"
+          required
+        >
+        <small class="muted">Use at least 8 characters.</small>
+      </div>
+      <div class="form-field">
+        <label for="confirm-password">Confirm password</label>
+        <input
+          id="confirm-password"
+          name="confirmPassword"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          autocomplete="new-password"
+          required
+        >
+      </div>
+      @if (errorMessage) {
+        <p class="form-error" role="alert">{{ errorMessage }}</p>
+      }
+      @if (successMessage) {
+        <p class="form-success" role="status">{{ successMessage }}</p>
+      }
+      <button class="button" type="submit">Register</button>
+    </form>
+    <p class="muted">Already registered? <a class="text-link" routerLink="/login">Sign in</a>.</p>
+  </div>
+</section>

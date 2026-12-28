@@ -1,0 +1,25 @@
+.student-table-panel {
+  overflow-x: auto;
+}
+
+.student-table {
+  border-collapse: collapse;
+  min-width: 620px;
+  text-align: left;
+  width: 100%;
+}
+
+.student-table th,
+.student-table td {
+  border-bottom: 1px solid #e5ebee;
+  padding: 0.85rem 1rem;
+}
+
+.student-table th {
+  color: #526777;
+  font-size: 0.9rem;
+}
+
+.student-table tbody tr:last-child td {
+  border-bottom: 0;
+}

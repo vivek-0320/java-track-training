@@ -1,0 +1,41 @@
+@if (student) {
+<mat-card class="user-details-card">
+  <mat-card-header>
+    <mat-card-title>User Details</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    @if (student.gender) {
+    <p><strong>Gender:</strong> {{ student.gender }}</p>
+    }
+    @if (student.course) {
+    <p><strong>Course:</strong> {{ student.course }}</p>
+    }
+    @if (student.dateOfBirth) {
+    <p><strong>Date of Birth:</strong> {{ student.dateOfBirth }}</p>
+    }
+    @if (student.mobileNumber) {
+    <p><strong>Mobile:</strong> {{ student.mobileNumber }}</p>
+    }
+    @if (student.address) {
+    <p><strong>Address:</strong> {{ student.address }}</p>
+    }
+    @if (student.qualification) {
+    <p><strong>Qualification:</strong> {{ student.qualification }}</p>
+    }
+    @if (student.skills?.length) {
+    <p><strong>Skills:</strong> {{ student.skills?.join(', ') }}</p>
+    }
+    @if (student.experience) {
+    <p><strong>Experience:</strong> {{ student.experience }}</p>
+    }
+    @if (student.previousCompany) {
+    <p><strong>Previous Company:</strong> {{ student.previousCompany }}</p>
+    }
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" type="button" (click)="logout()">Logout</button>
+  </mat-card-actions>
+</mat-card>
+}

@@ -1,0 +1,169 @@
+<div class="container">
+    <mat-card class="registration-card">
+        <mat-card-header>
+            <mat-card-title>Student Registration</mat-card-title>
+            <mat-card-subtitle>Register for your preferred course</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+            <form [formGroup]="studentForm" (ngSubmit)="saveStudent()">
+                @if (submitAttempted && studentForm.invalid) {
+                <div class="section-validation" role="alert">
+                    Complete all required fields and correct the errors shown below.
+                </div>
+                }
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Name</mat-label>
+                    <input matInput type="text" formControlName="name">
+                    @if (studentForm.get('name')?.hasError('required') && studentForm.get('name')?.touched) {
+                    <mat-error>Name is required</mat-error>
+                    } @else if (studentForm.get('name')?.hasError('pattern') && studentForm.get('name')?.touched) {
+                    <mat-error>Use letters and spaces only</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Student Email</mat-label>
+                    <input matInput type="email" formControlName="email">
+                    @if (studentForm.get('email')?.hasError('required') && studentForm.get('email')?.touched) {
+                    <mat-error>Email is required</mat-error>
+                    } @else if (studentForm.get('email')?.hasError('email') && studentForm.get('email')?.touched) {
+                    <mat-error>Enter a valid email</mat-error>
+                    } @else if (studentForm.get('email')?.hasError('emailTaken') && studentForm.get('email')?.touched) {
+                    <mat-error>This email is already registered</mat-error>
+                    }
+                </mat-form-field>
+
+                <div class="form-section">
+                    <span class="section-label">Gender</span>
+                    <mat-radio-group formControlName="gender" aria-label="Gender">
+                        <mat-radio-button value="Male">Male</mat-radio-button>
+                        <mat-radio-button value="Female">Female</mat-radio-button>
+                    </mat-radio-group>
+                    @if (studentForm.get('gender')?.hasError('required') && studentForm.get('gender')?.touched) {
+                    <div class="section-validation" role="alert">Select your gender</div>
+                    }
+                </div>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Course</mat-label>
+                    <mat-select formControlName="course">
+                        @for (course of courses; track course) {
+                        <mat-option [value]="course">{{ course }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (studentForm.get('course')?.hasError('required') && studentForm.get('course')?.touched) {
+                    <mat-error>Select a course</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Password</mat-label>
+                    <input matInput type="password" formControlName="password">
+                    @if (studentForm.get('password')?.hasError('required') && studentForm.get('password')?.touched) {
+                    <mat-error>Password is required</mat-error>
+                    } @else if (studentForm.get('password')?.hasError('minlength') && studentForm.get('password')?.touched) {
+                    <mat-error>Password must be at least 8 characters</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Confirm Password</mat-label>
+                    <input matInput type="password" formControlName="confirmPassword">
+                    @if (studentForm.get('confirmPassword')?.hasError('required') && studentForm.get('confirmPassword')?.touched) {
+                    <mat-error>Please confirm your password</mat-error>
+                    } @else if (studentForm.hasError('passwordMismatch') && studentForm.get('confirmPassword')?.touched) {
+                    <mat-error>Passwords do not match</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Date of Birth</mat-label>
+                    <input matInput type="date" [max]="maxDate" formControlName="dateOfBirth">
+                    @if (studentForm.get('dateOfBirth')?.hasError('required') && studentForm.get('dateOfBirth')?.touched) {
+                    <mat-error>Date of birth is required</mat-error>
+                    } @else if (studentForm.get('dateOfBirth')?.hasError('futureDate') && studentForm.get('dateOfBirth')?.touched) {
+                    <mat-error>Date of birth cannot be in the future</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Mobile Number</mat-label>
+                    <input matInput type="text" inputmode="numeric" maxlength="10" formControlName="mobileNumber">
+                    @if (studentForm.get('mobileNumber')?.hasError('required') && studentForm.get('mobileNumber')?.touched) {
+                    <mat-error>Mobile number is required</mat-error>
+                    } @else if (studentForm.get('mobileNumber')?.hasError('pattern') && studentForm.get('mobileNumber')?.touched) {
+                    <mat-error>Enter exactly 10 digits</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Address</mat-label>
+                    <textarea matInput rows="3" formControlName="address"></textarea>
+                    @if (studentForm.get('address')?.hasError('required') && studentForm.get('address')?.touched) {
+                    <mat-error>Address is required</mat-error>
+                    } @else if (studentForm.get('address')?.hasError('minlength') && studentForm.get('address')?.touched) {
+                    <mat-error>Address must be at least 10 characters</mat-error>
+                    }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Qualification</mat-label>
+                    <mat-select formControlName="qualification">
+                        @for (qualification of qualifications; track qualification) {
+                        <mat-option [value]="qualification">{{ qualification }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (studentForm.get('qualification')?.hasError('required') && studentForm.get('qualification')?.touched) {
+                    <mat-error>Select a qualification</mat-error>
+                    }
+                </mat-form-field>
+
+                <div class="form-section" formArrayName="skills">
+                    <span class="section-label">Skills</span>
+                    <div class="choice-list">
+                        @for (skill of skillOptions; track skill; let i = $index) {
+                        <mat-checkbox [formControlName]="i">{{ skill }}</mat-checkbox>
+                        }
+                    </div>
+                    @if (skillsFormArray.hasError('required') && skillsFormArray.touched) {
+                    <div class="section-validation" role="alert">Select at least one skill</div>
+                    }
+                </div>
+
+                <div class="form-section">
+                    <span class="section-label">Experience</span>
+                    <mat-radio-group formControlName="experience" aria-label="Experience">
+                        <mat-radio-button value="Fresher">Fresher</mat-radio-button>
+                        <mat-radio-button value="Experienced">Experienced</mat-radio-button>
+                    </mat-radio-group>
+                    @if (studentForm.get('experience')?.hasError('required') && studentForm.get('experience')?.touched) {
+                    <div class="section-validation" role="alert">Select your experience level</div>
+                    }
+                </div>
+
+                @if (studentForm.get('experience')?.value === 'Experienced') {
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Previous Company</mat-label>
+                    <input matInput type="text" formControlName="previousCompany">
+                </mat-form-field>
+                }
+
+                <div class="form-section">
+                    <mat-checkbox formControlName="agree">
+                        I accept the terms and conditions
+                    </mat-checkbox>
+                    @if (studentForm.get('agree')?.hasError('required') && studentForm.get('agree')?.touched) {
+                    <div class="section-validation" role="alert">You must accept the terms and conditions</div>
+                    }
+                </div>
+
+                <div class="form-actions">
+                    <button mat-raised-button color="primary" type="submit">
+                        {{ editingIndex === null ? 'Register' : 'Update Student' }}
+                    </button>
+                    <button mat-button type="button" (click)="resetForm()">Reset</button>
+                </div>
+            </form>
+        </mat-card-content>
+    </mat-card>
+</div>
