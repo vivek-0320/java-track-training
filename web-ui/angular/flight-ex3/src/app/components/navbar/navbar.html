@@ -1,0 +1,13 @@
+<header class="site-header">
+  <nav class="navbar" aria-label="Main navigation">
+    <a class="brand" routerLink="/home" aria-label="Skyward home">
+      <h4>Flight-Portal</h4>
+    </a>
+    <div class="nav-links">
+      <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+      <a routerLink="/flights" routerLinkActive="active">Flights</a>
+      <a routerLink="/bookings" routerLinkActive="active">My bookings</a>
+      <a routerLink="/about" routerLinkActive="active">About</a>
+    </div>
+  </nav>
+</header>

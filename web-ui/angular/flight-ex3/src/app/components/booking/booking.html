@@ -1,0 +1,25 @@
+@if (booking; as confirmedBooking) {
+  <header class="page-heading">
+    <p class="eyebrow">Booking</p>
+    <h1>Booking confirmed</h1>
+    <p>Booking reference {{ confirmedBooking.id }}</p>
+  </header>
+
+  <section class="panel booking-card">
+    <h2>{{ confirmedBooking.airline }} — {{ confirmedBooking.code }}</h2>
+    <p class="booking-route">{{ confirmedBooking.source }} → {{ confirmedBooking.destination }}</p>
+    <div class="booking-summary">
+      <p><span>Passengers</span><strong>{{ confirmedBooking.passengers }}</strong></p>
+      <p><span>Price per passenger</span><strong>Rs. {{ confirmedBooking.price }}</strong></p>
+      <p><span>Total</span><strong>Rs. {{ confirmedBooking.totalPrice }}</strong></p>
+    </div>
+    <a class="button" routerLink="/bookings">My bookings</a>
+    <a class="button secondary" routerLink="/flights">Back to flights</a>
+  </section>
+} @else {
+  <section class="panel not-found-panel">
+    <p class="eyebrow">Booking unavailable</p>
+    <h1>We couldn't find that booking.</h1>
+    <a class="button" routerLink="/flights">Browse flights</a>
+  </section>
+}

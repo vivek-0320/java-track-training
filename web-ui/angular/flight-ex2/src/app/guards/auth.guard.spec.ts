@@ -39,6 +39,6 @@ describe('authGuard', () => {
     auth.login('admin', '1234');
 
     const restoredAuth = new AuthService();
-    expect(restoredAuth.isAuthenticated).toBe(true);
+    expect(restoredAuth.isAuthenticated()).toBe(true);
   });
 });

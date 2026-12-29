@@ -14,7 +14,6 @@ export class Flights {
   route = inject(ActivatedRoute);
   router = inject(Router);
   flightService = inject(FlightService);
-  destroyRef = inject(DestroyRef);
 
   flights = this.flightService.getFlights();
   filteredFlights: Flight[] = this.flights;
@@ -24,7 +23,7 @@ export class Flights {
   passengers = 1;
 
   constructor() {
-    this.route.queryParamMap.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((params) => {
+    this.route.queryParamMap.subscribe((params) => {
       this.source = params.get('source') ?? '';
       this.destination = params.get('destination') ?? '';
       this.travelClass = params.get('class') ?? 'All';

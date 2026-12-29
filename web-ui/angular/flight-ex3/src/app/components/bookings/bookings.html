@@ -1,0 +1,28 @@
+<header class="page-heading">
+  <p class="eyebrow">Your trips</p>
+  <h1>My bookings</h1>
+  <p>Your confirmed flight bookings appear here.</p>
+</header>
+
+@if (bookings.length > 0) {
+  <section class="grid grid-3" aria-label="My flight bookings">
+    @for (booking of bookings; track booking.id) {
+      <article class="card saved-booking">
+        <span class="flight-status">Confirmed</span>
+        <h2>{{ booking.airline }} — {{ booking.code }}</h2>
+        <p class="booking-route">{{ booking.source }} → {{ booking.destination }}</p>
+        <p>{{ booking.passengers }} passenger(s)</p>
+        <p class="booking-price">Rs. {{ booking.totalPrice }}</p>
+        <a class="button secondary" [routerLink]="['/booking', booking.flightId]" [queryParams]="{ bookingId: booking.id }">
+          View booking
+        </a>
+      </article>
+    }
+  </section>
+} @else {
+  <section class="panel empty-bookings">
+    <h2>No bookings yet</h2>
+    <p class="muted">Explore available flights to plan your next trip.</p>
+    <a class="button" routerLink="/flights">Browse flights</a>
+  </section>
+}

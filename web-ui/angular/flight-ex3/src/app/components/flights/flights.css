@@ -1,0 +1,87 @@
+.search-panel {
+  margin-bottom: 1rem;
+}
+
+.flight-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.flight-title h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.flight-title p {
+  margin: 0.2rem 0 0;
+}
+
+.flight-status {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #e5f5ec;
+  color: #1c7542;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.flight-status.sold-out {
+  background: #fce9e7;
+  color: #a63028;
+}
+
+.seat-count {
+  margin: 0.8rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.results-count {
+  margin: 1.25rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.route-arrow {
+  color: var(--blue);
+  font-size: 1.4rem;
+}
+
+.flight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: 1.25rem;
+}
+
+.back-link {
+  margin-left: 0.5rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  border: 1px dashed #bdcbd9;
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+}

@@ -1,0 +1,20 @@
+.not-found {
+  display: grid;
+  min-height: 330px;
+  justify-items: center;
+  align-content: center;
+  text-align: center;
+}
+
+.not-found h1 {
+  margin: 0.2rem 0;
+}
+
+.not-found-code {
+  color: #d4e5f5;
+  font-family: Manrope, sans-serif;
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.08em;
+  line-height: 1;
+}

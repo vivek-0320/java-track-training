@@ -1,12 +1,12 @@
 <header class="site-header">
   <nav class="navbar" aria-label="Main navigation">
-    <a class="brand" [routerLink]="auth.isAuthenticated ? '/dashboard' : '/login'" aria-label="Flight portal">
+    <a class="brand" [routerLink]="auth.isAuthenticated() ? '/dashboard' : '/login'" aria-label="Flight portal">
       <span>Flight Portal</span>
     </a>
-    @if (auth.isAuthenticated) {
+    @if (auth.isAuthenticated()) {
       <div class="nav-links">
         <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
-        <span class="welcome-user">Hi, {{ auth.username }}</span>
+        <span class="welcome-user">Hi, {{ auth.username() }}</span>
         <button class="button secondary logout-button" type="button" (click)="logout()">Log out</button>
       </div>
     } @else {

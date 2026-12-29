@@ -23,6 +23,13 @@ export class CheckIn {
       return;
     }
     const existing = this.flightService.getBookingByReference(this.reference);
+    if (!existing) {
+      this.booking = undefined;
+      this.error = true;
+      this.message = 'We could not find a booking with that reference.';
+      return;
+    }
+    const alreadyCheckedIn = existing?.checkedIn ?? false;
     const booking = this.flightService.checkIn(this.reference);
     if (!booking) {
       this.booking = undefined;
@@ -33,7 +40,7 @@ export class CheckIn {
 
     this.booking = booking;
     this.error = false;
-    this.message = existing?.checkedIn
+    this.message = alreadyCheckedIn
       ? 'You are already checked in.'
       : 'Check-in complete. Have a great flight!';
   }

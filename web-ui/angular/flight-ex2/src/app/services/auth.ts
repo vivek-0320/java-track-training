@@ -1,16 +1,16 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  username = sessionStorage.getItem('flight-username') ?? '';
-  isAuthenticated = this.username === 'admin';
+  username = signal(sessionStorage.getItem('flight-username') ?? '');
+  isAuthenticated = signal(this.username() === 'admin');
 
   login(username: string, password: string): boolean {
     if (username === 'admin' && password === '1234') {
-      this.username = username;
-      this.isAuthenticated = true;
+      this.username.set(username);
+      this.isAuthenticated.set(true);
       sessionStorage.setItem('flight-username', username);
       return true;
     }
@@ -19,8 +19,8 @@ export class AuthService {
   }
 
   logout(): void {
-    this.isAuthenticated = false;
-    this.username = '';
+    this.isAuthenticated.set(false);
+    this.username.set('');
     sessionStorage.removeItem('flight-username');
   }
 }

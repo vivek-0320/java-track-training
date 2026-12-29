@@ -1,0 +1,24 @@
+.booking-card {
+  max-width: 680px;
+}
+
+.booking-card h2 {
+  margin: 1rem 0 0.3rem;
+}
+
+.booking-route {
+  color: var(--muted);
+}
+
+.booking-summary {
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.booking-summary p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}

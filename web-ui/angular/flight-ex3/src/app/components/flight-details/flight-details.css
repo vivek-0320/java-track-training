@@ -1,0 +1,52 @@
+.details-panel {
+  max-width: 800px;
+}
+
+.details-route {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.details-route div,
+.details-summary div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.details-route strong {
+  font-family: Manrope, sans-serif;
+  font-size: 1.8rem;
+}
+
+.details-plane {
+  color: var(--blue);
+  font-size: 1.5rem;
+}
+
+.details-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  padding: 1.4rem 0;
+}
+
+.not-found-panel {
+  text-align: center;
+}
+
+.booking-message {
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.sold-out-message {
+  color: #a63028;
+}
+
+.details-panel .button + .button {
+  margin-left: 0.5rem;
+}

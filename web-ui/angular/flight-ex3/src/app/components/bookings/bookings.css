@@ -1,0 +1,19 @@
+.saved-booking h2 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.booking-route {
+  color: var(--muted);
+}
+
+.booking-price {
+  color: var(--navy);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.empty-bookings {
+  max-width: 620px;
+  text-align: center;
+}
