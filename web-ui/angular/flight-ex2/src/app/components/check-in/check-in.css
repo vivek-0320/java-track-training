@@ -1,0 +1,30 @@
+.check-in-form {
+  display: grid;
+  max-width: 560px;
+  gap: 1rem;
+}
+
+.validation-message,
+.form-error {
+  color: #b42318;
+}
+
+.form-success {
+  color: #157347;
+}
+
+.check-in-form > p {
+  margin: 0;
+}
+
+.booking-summary {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.booking-summary strong {
+  color: var(--navy);
+}

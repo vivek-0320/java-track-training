@@ -1,0 +1,35 @@
+<header class="page-heading">
+  <p class="eyebrow">Ready when you are</p>
+  <h1>Check in</h1>
+  <p>Enter your booking reference to check in for your flight.</p>
+</header>
+
+<form class="panel check-in-form" #checkInForm="ngForm" (ngSubmit)="submit(checkInForm)">
+  <div class="field">
+    <label for="reference">Booking reference</label>
+    <input
+      #referenceControl="ngModel"
+      id="reference"
+      name="reference"
+      [(ngModel)]="reference"
+      required
+      minlength="4"
+      placeholder="e.g. TAP-ABC123"
+      autocomplete="off"
+    />
+    @if (referenceControl.invalid && (referenceControl.touched || checkInForm.submitted)) {
+      <small class="validation-message">{{ validation.message(referenceControl.errors, 'Booking reference') }}</small>
+    }
+  </div>
+  <button class="button" type="submit">Check in</button>
+  @if (message) {
+    <p [class.form-error]="error" [class.form-success]="!error" role="status">{{ message }}</p>
+  }
+  @if (booking; as checkedBooking) {
+    <div class="booking-summary">
+      <strong>{{ checkedBooking.flight.airline }} · {{ checkedBooking.flight.flightNo }}</strong>
+      <span>{{ checkedBooking.flight.source }} → {{ checkedBooking.flight.destination }}</span>
+      <span>Booking {{ checkedBooking.reference }}</span>
+    </div>
+  }
+</form>

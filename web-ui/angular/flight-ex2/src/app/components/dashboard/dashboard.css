@@ -1,0 +1,37 @@
+.dashboard-heading {
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-heading h1 {
+  margin: 0;
+}
+
+.dashboard-heading > p:last-child {
+  margin: 0.4rem 0 0;
+}
+
+.dashboard-nav {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  margin: 0 0 2rem;
+  padding: 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboard-nav a {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  color: #52657a;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dashboard-nav a.active,
+.dashboard-nav a:hover {
+  background: #eaf3ff;
+  color: var(--blue);
+  text-decoration: none;
+}

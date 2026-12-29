@@ -1,0 +1,30 @@
+<header class="page-heading">
+  <p class="eyebrow">Your travel plans</p>
+  <h1>My bookings</h1>
+  <p>Review your flight reservations and booking references.</p>
+</header>
+
+@if (bookings.length) {
+  <section class="booking-list" aria-label="Your reservations">
+    @for (booking of bookings; track booking.reference) {
+      <article class="panel booking-card">
+        <div>
+          <p class="eyebrow">{{ booking.flight.airline }} · {{ booking.flight.flightNo }}</p>
+          <h2>{{ booking.flight.source }} <span aria-hidden="true">→</span> {{ booking.flight.destination }}</h2>
+          <p class="muted">{{ booking.travelClass }} · {{ booking.passengers }} passenger(s)</p>
+        </div>
+        <div class="booking-info">
+          <strong>{{ booking.reference }}</strong>
+          <span>Total: ₹{{ booking.totalPrice }}</span>
+          <span [class.checked-in]="booking.checkedIn">{{ booking.checkedIn ? 'Checked in' : 'Check-in required' }}</span>
+        </div>
+      </article>
+    }
+  </section>
+} @else {
+  <section class="panel empty-bookings">
+    <h2>No bookings yet</h2>
+    <p class="muted">Explore available flights to plan your next trip.</p>
+    <a class="button" routerLink="/dashboard/flights">Browse flights</a>
+  </section>
+}

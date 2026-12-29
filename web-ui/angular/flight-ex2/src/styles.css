@@ -1,0 +1,167 @@
+:root {
+  color-scheme: light;
+  --navy: #102a43;
+  --blue: #1672bd;
+  --muted: #687b8e;
+  --line: #dce5ee;
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: #f5f8fb;
+  color: #183247;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+  font-family: Manrope, 'DM Sans', Arial, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.page-heading {
+  margin-bottom: 1.5rem;
+}
+
+.page-heading h1 {
+  margin: 0 0 0.35rem;
+}
+
+.page-heading > p:last-child {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--blue);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.panel,
+.card {
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(16 42 67 / 4%);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field label {
+  color: var(--navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #bdcbd9;
+  border-radius: 8px;
+  background: #fff;
+  color: #183247;
+  font: inherit;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--blue);
+  outline: 3px solid rgb(22 114 189 / 15%);
+}
+
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.button:hover {
+  background: #105f9f;
+  color: #fff;
+  text-decoration: none;
+}
+
+.button.secondary {
+  border-color: var(--line);
+  background: #fff;
+  color: var(--navy);
+}
+
+.button.secondary:hover {
+  background: #f0f5fa;
+}
+
+.report-value {
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: 2rem;
+}
+
+@media (max-width: 760px) {
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

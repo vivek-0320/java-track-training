@@ -1,0 +1,33 @@
+@if (flight; as selectedFlight) {
+  <header class="page-heading">
+    <p class="eyebrow">Flight details</p>
+    <h1>{{ selectedFlight.airline }}</h1>
+    <p>Flight ID {{ flightId }}</p>
+  </header>
+
+  <section class="panel details-panel">
+    <div class="details-route">
+      <div>
+        <span class="muted">From</span>
+        <strong>{{ selectedFlight.source }}</strong>
+      </div>
+      <span class="details-plane" aria-hidden="true">✈</span>
+      <div>
+        <span class="muted">To</span>
+        <strong>{{ selectedFlight.destination }}</strong>
+      </div>
+    </div>
+    <div class="details-summary">
+      <div><span class="muted">Flight ID</span><strong>{{ flightId }}</strong></div>
+      <div><span class="muted">Travel class</span><strong>{{ travelClass }}</strong></div>
+      <div><span class="muted">Fare per passenger</span><strong>₹{{ selectedFlight.price }}</strong></div>
+    </div>
+    <a class="button" routerLink="/flights">Back to flights</a>
+  </section>
+} @else {
+  <section class="panel not-found-panel">
+    <p class="eyebrow">Flight unavailable</p>
+    <h1>We couldn't find flight {{ flightId }}.</h1>
+    <a class="button" routerLink="/flights">Browse available flights</a>
+  </section>
+}

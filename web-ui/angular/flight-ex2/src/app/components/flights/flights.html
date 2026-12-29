@@ -1,0 +1,66 @@
+<header class="page-heading">
+  <p class="eyebrow">Plan your trip</p>
+  <h1>Available flights</h1>
+  <p>Search by route, then choose a flight to see the details.</p>
+</header>
+
+<section class="panel search-panel" aria-label="Search flights">
+  <form class="form-grid" (ngSubmit)="searchFlights()">
+    <div class="field">
+      <label for="source">From</label>
+      <input id="source" name="source" [(ngModel)]="source" placeholder="e.g. Pune" />
+    </div>
+    <div class="field">
+      <label for="destination">To</label>
+      <input id="destination" name="destination" [(ngModel)]="destination" placeholder="e.g. Delhi" />
+    </div>
+    <div class="field">
+      <label for="travel-class">Travel class</label>
+      <select id="travel-class" name="travelClass" [(ngModel)]="travelClass">
+        <option value="All">All</option>
+        <option>Economy</option>
+        <option>Business</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="passengers">Passengers</label>
+      <input id="passengers" name="passengers" type="number" min="1" [(ngModel)]="passengers" />
+    </div>
+    <div class="search-actions">
+      <button class="button" type="submit">Search flights</button>
+      <button class="button secondary" type="button" (click)="clearSearch()">Clear</button>
+    </div>
+  </form>
+</section>
+
+<p class="results-count">{{ filteredFlights.length }} flight(s) found</p>
+<section class="grid grid-3" aria-label="Flight results">
+  @for (flight of filteredFlights; track flight.id) {
+    <article class="card flight-card">
+      <div class="flight-route">
+        <div>
+          <strong>{{ flight.source }}</strong>
+          <span>Origin</span>
+        </div>
+        <span class="route-arrow" aria-hidden="true">→</span>
+        <div class="destination">
+          <strong>{{ flight.destination }}</strong>
+          <span>Destination</span>
+        </div>
+      </div>
+      <div class="flight-meta">
+        <span>{{ flight.airline }}</span>
+      </div>
+      <div class="flight-footer">
+        <strong class="price">₹{{ flight.price }}</strong>
+        <a
+          class="button"
+          [routerLink]="['/flights', flight.id]"
+          [queryParams]="{ class: travelClass === 'All' ? flight.class : travelClass, passengers: passengers }"
+        >View flight</a>
+      </div>
+    </article>
+  } @empty {
+    <p class="empty-state">No flights match this route. Try another origin or destination.</p>
+  }
+</section>

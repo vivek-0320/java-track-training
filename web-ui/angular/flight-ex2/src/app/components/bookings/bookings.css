@@ -1,0 +1,46 @@
+.booking-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.booking-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.booking-card h2 {
+  margin: 0;
+}
+
+.booking-card p {
+  margin: 0.35rem 0 0;
+}
+
+.booking-info {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.booking-info strong,
+.checked-in {
+  color: var(--navy);
+}
+
+.empty-bookings {
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .booking-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .booking-info {
+    text-align: left;
+  }
+}

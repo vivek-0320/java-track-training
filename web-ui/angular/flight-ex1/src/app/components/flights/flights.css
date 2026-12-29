@@ -1,0 +1,44 @@
+.search-panel {
+  margin-bottom: 1rem;
+}
+
+.search-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.results-count {
+  margin: 1.25rem 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.route-arrow {
+  color: var(--blue);
+  font-size: 1.4rem;
+}
+
+.flight-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.price {
+  color: var(--navy);
+  font-family: Manrope, sans-serif;
+  font-size: 1.25rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  border: 1px dashed #bdcbd9;
+  border-radius: 14px;
+  color: var(--muted);
+  text-align: center;
+}

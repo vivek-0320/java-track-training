@@ -1,0 +1,38 @@
+<section class="login-layout">
+  <form class="panel login-card" #loginForm="ngForm" (ngSubmit)="submit(loginForm)">
+    <h2>Sign in</h2>
+    <div class="field">
+      <label for="username">Username</label>
+      <input
+        #usernameControl="ngModel"
+        id="username"
+        name="username"
+        [(ngModel)]="username"
+        required
+        autocomplete="username"
+      />
+      @if (usernameControl.invalid && (usernameControl.touched || loginForm.submitted)) {
+        <small class="validation-message">{{ validation.message(usernameControl.errors, 'Username') }}</small>
+      }
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input
+        #passwordControl="ngModel"
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        required
+        autocomplete="current-password"
+      />
+      @if (passwordControl.invalid && (passwordControl.touched || loginForm.submitted)) {
+        <small class="validation-message">{{ validation.message(passwordControl.errors, 'Password') }}</small>
+      }
+    </div>
+    @if (error) {
+      <p class="form-error" role="alert">{{ error }}</p>
+    }
+    <button class="button login-submit" type="submit">Sign in</button>
+  </form>
+</section>
